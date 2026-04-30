@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identity Information Display</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>My Identity Information</h2>
+  <ul id="infoList"></ul>
+  <button onclick="showInfo()">Show Identity</button>
+</div>
+
+<script>
+  // Identity information stored in an array
+  const identity = [
+    "Name: egide maniriho",
+    "Age: 16",
+    "Gender: Male",
+    "Country: Rwanda",
+    "Profession:  plogramer Student"
+  ];
+
+  function showInfo() {
+    const list = document.getElementById("infoList");
+    list.innerHTML = ""; // clear previous data
+
+    // using array method forEach()
+    identity.forEach(function(item) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  }
+</script>
+
+</body>
+</html>
